@@ -2,15 +2,13 @@
 
 How to show a **Tableau Next dashboard** in the **Life Sciences Commercial** app, on desktop and on the LSC iPad app, by putting it on a **Lightning App Page** and exposing that page as a **custom Lightning Page tab**.
 
-This repo documents the working setup in the demo org `262-lsdo-july`, where the tab is **`LSC_Custom_TabNext_Dashboard`**.
+The example tab in this guide is **`LSC_Custom_TabNext_Dashboard`**.
 
 ---
 
-## Why a custom tab?
+## How it is configured
 
-The org also has the standard **Tableau Next Dashboard** navigation item. On the LSC iPad app, that item only shows *"Coming soon"*.
-
-The workaround is to drag the standard **Tableau Next Dashboard** Lightning component onto your own App Page and add that page to the app as a tab. The dashboard then renders in the mobile app with working, interactive filters.
+This is how you configure a Tableau Next dashboard for Life Sciences Commercial users. Drag the standard **Tableau Next Dashboard** Lightning component onto an App Page, then add that page to the app as a tab. The dashboard renders on desktop and in the LSC iPad app, with interactive filters.
 
 ```
 Life Sciences Commercial app (lsc4ce__lifeSciencesCommercial)
@@ -40,7 +38,7 @@ Dashboard filters (for example *Account Name*) work on mobile:
 
 ## Prerequisites
 
-- Tableau Next (Data Cloud / Analytics) is enabled, and a **published Tableau Next dashboard** exists. In this org it is *LSC Visit Analytics* (`New_Dashboard`).
+- Tableau Next (Data Cloud / Analytics) is enabled, and a **published Tableau Next dashboard** exists. This guide uses *LSC Visit Analytics* (`New_Dashboard`).
 - Users have the Tableau Next permissions needed to view the dashboard and its underlying semantic model and data.
 - Admin access to Setup / Lightning App Builder.
 
@@ -73,7 +71,7 @@ When you click **Activation...** in App Builder, or go to **Setup → Tabs → L
 
 - Lightning Page: `LSC_Custom_TabNext_Dashboard`
 - Tab Label / Name: `LSC_Custom_TabNext_Dashboard`
-- Tab Style: any (this org uses *PDA*)
+- Tab Style: any (this example uses *PDA*)
 
 ![Custom tab detail](images/03_custom_tab_detail.png)
 
@@ -132,7 +130,7 @@ manifest/package.xml
 sf project deploy start -o <your-org> -x manifest/package.xml
 ```
 
-Before deploying to another org, change the `dashboardId` value in the FlexiPage to the **API name of a Tableau Next dashboard in the target org**:
+Before deploying, change the `dashboardId` value in the FlexiPage to the **API name of a Tableau Next dashboard in your org**:
 
 ```xml
 <componentInstance>
@@ -156,7 +154,6 @@ After deploying, do **Step 3** in the UI to add the tab to the Life Sciences Com
 
 | Symptom | Check |
 |---|---|
-| Mobile shows "Coming soon" | You're on the standard *Tableau Next Dashboard* nav item, not the custom `LSC_Custom_TabNext_Dashboard` tab. |
 | Tab missing in the app | It isn't in the app's Navigation Items, or tab visibility is Hidden for the user's profile. |
 | Component is blank or shows an error | The user lacks Tableau Next / dashboard access, or `dashboardId` doesn't exist in the org. |
 | Dashboard is cut off | Increase the **Height (px)** property. |
