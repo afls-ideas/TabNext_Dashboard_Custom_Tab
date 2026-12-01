@@ -20,6 +20,18 @@ Life Sciences Commercial app (lsc4ce__lifeSciencesCommercial)
 
 ---
 
+## ⚠️ Important notes
+
+> [!IMPORTANT]
+> **Don't use Admin Console → Mobile → UI Settings to add a Tableau Next dashboard.**
+> That Admin Console tile is only for adding **Tableau Followed Metrics**. Dashboards are added differently: put the dashboard on a Lightning App Page and add that page to the app as a tab, as described below.
+
+> [!IMPORTANT]
+> **Tableau Next is not the same as Tableau.**
+> In Lightning App Builder, drag the **Tableau Next Dashboard** component onto the FlexiPage. **Don't** use the Tableau Dashboard component or any other plain *Tableau* component, such as *Tableau View*. Those components embed classic Tableau (Tableau Server / Tableau Cloud) content and won't display a Tableau Next dashboard.
+
+---
+
 ## Result
 
 **LSC iPad app.** The `LSC_Custom_TabNext_Dashboard` tab renders the dashboard:
@@ -51,6 +63,7 @@ Dashboard filters (for example *Account Name*) work on mobile:
 1. **Setup → Lightning App Builder → New**.
 2. Choose **App Page**, name it `LSC_Custom_TabNext_Dashboard`, and pick the **One Region** template.
 3. In the **Components** panel, search for `Tableau`. Drag **Tableau Next Dashboard** (under *Standard*) onto the canvas.
+   > Pick **Tableau Next Dashboard** exactly. Don't pick the Tableau Dashboard component, *Tableau View*, or the other non-Next Tableau components in the list.
 4. Configure the component properties:
 
    | Property | Value used here |
